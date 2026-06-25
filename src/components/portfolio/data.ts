@@ -20,6 +20,7 @@ import {
   Compass,
   Layers,
   Users,
+  Palette,
 } from "lucide-react";
 
 export type Role = {
@@ -102,6 +103,12 @@ export const SKILLS: Skill[] = [
     icon: Wand2,
   },
   {
+    title: "Digital Art",
+    description:
+      "Minting and curating onchain art on Drip.haus — creating drops, exploring generative styles, and engaging with the Solana creator community.",
+    icon: Palette,
+  },
+  {
     title: "AI Tools & AI Agents",
     description:
       "Autonomous agents for community ops, data summaries, and onchain monitoring.",
@@ -124,7 +131,7 @@ export type ExperienceItem = {
   role: string;
   project: string;
   chain: string;
-  type: "Moderator" | "Ambassador" | "Validator";
+  type: "Moderator" | "Ambassador" | "Validator" | "Creator";
   points: string[];
   accent: "primary" | "accent" | "muted" | "light";
 };
@@ -181,6 +188,19 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Maintained consistent, thoughtful participation across daily community conversations.",
     ],
     accent: "accent",
+  },
+  {
+    year: "2024",
+    role: "Creator",
+    project: "Drip.haus",
+    chain: "Solana",
+    type: "Creator",
+    points: [
+      "Creating and minting onchain art on Drip.haus — participating in the Solana creator economy as an active artist.",
+      "Shipping drops, exploring generative styles, and engaging with collectors and fellow creators.",
+      "Studying onchain distribution mechanics and using the platform to learn how creative work reaches audiences on Solana.",
+    ],
+    accent: "primary",
   },
   {
     year: "2025",

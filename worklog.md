@@ -100,3 +100,29 @@ Stage Summary:
 - Real social links wired up (X / Telegram / GitHub).
 - All previous monochrome light theme + PFP changes preserved.
 - Verified runnable in browser — no runtime/hydration errors.
+
+---
+Task ID: portfolio-0xAgia-rev4
+Agent: Super Z (main)
+Task: Add Drip.haus Creator (2024) to experience timeline, and add Digital Art as a new skill.
+
+Work Log:
+- Added Palette icon to lucide imports in src/components/portfolio/data.ts.
+- Extended ExperienceItem.type union: "Moderator" | "Ambassador" | "Validator" | "Creator".
+- Added new experience entry: 2024, Creator role, Drip.haus project, Solana chain, primary accent. Three bullet points covering onchain art creation on Drip.haus, drops/generative styles/collector engagement, and learning onchain distribution mechanics. Inserted between NFT Rogues (2024) and Succinct (2025) to keep chronological order.
+- Timeline now has 6 entries: 2021 DeGods → 2022 Solabrador → 2023 NFT Cets → 2024 NFT Rogues → 2024 Drip.haus → 2025 Succinct.
+- Added Digital Art skill (Palette icon) between Vibe Coding and AI Tools & Agents in SKILLS array. Description: "Minting and curating onchain art on Drip.haus — creating drops, exploring generative styles, and engaging with the Solana creator community." Skills now has 6 entries.
+- Updated src/components/portfolio/about.tsx bio: paragraph 2 now mentions "digital art creation on Drip.haus" alongside ambassador/dev/analytics/validator/DAO work. Paragraph 3 adds "creating digital art on Drip.haus" to the current focus list. About tags updated: added "Onchain creator" (now 6 tags).
+- Ran `bun run lint` — clean (0 errors, 0 warnings).
+- Verified with agent-browser at 1440x900: page loads 200, no console/runtime errors. Confirmed via snapshot:
+  - "Digital Art" heading renders in Skills section with correct description.
+  - "Creator · Drip.haus" heading renders in Experience timeline in correct chronological position (after NFT Rogues, before Succinct).
+  - About bio text mentions both "digital art creation on Drip.haus" and "creating digital art on Drip.haus".
+  - "Onchain creator" tag renders in About tag list.
+
+Stage Summary:
+- Experience timeline expanded from 5 to 6 entries (added Drip.haus Creator 2024).
+- Skills list expanded from 5 to 6 entries (added Digital Art with Palette icon).
+- About bio updated to reflect creator/artist identity alongside existing roles.
+- All previous changes (monochrome light theme, PFP, multi-chain, DAOs, real socials) preserved.
+- Verified runnable in browser — no runtime/hydration errors.

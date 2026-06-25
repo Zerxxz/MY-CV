@@ -38,8 +38,9 @@ export function About() {
               DeGods, Solabrador, NFT Cets, and NFT Rogues — keeping chats
               healthy, supporting members, and coordinating with product teams.
               Over time that grew into ambassador work, fullstack development,
-              onchain analytics with Dune, validator infrastructure for Succinct,
-              and active DAO participation across three collectives.
+              onchain analytics with Dune, digital art creation on Drip.haus,
+              validator infrastructure for Succinct, and active DAO participation
+              across three collectives.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               These days I&apos;m focused on shipping{" "}
@@ -49,7 +50,9 @@ export function About() {
               <span className="text-foreground font-medium">autonomous AI
               agents</span> for community and data ops,{" "}
               <span className="text-foreground font-medium">airdrop hunting</span>{" "}
-              across SUI & ETH ecosystems, and contributing to{" "}
+              across SUI & ETH ecosystems,{" "}
+              <span className="text-foreground font-medium">creating digital art</span>{" "}
+              on Drip.haus, and contributing to{" "}
               <span className="text-foreground font-medium">Ikuzo, Whaam & Stresscapitals DAOs</span>.
             </p>
 
@@ -59,6 +62,7 @@ export function About() {
                 "Community-first",
                 "AI-augmented",
                 "Airdrop hunter",
+                "Onchain creator",
                 "DAO contributor",
               ].map((tag) => (
                 <span
