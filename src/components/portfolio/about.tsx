@@ -26,10 +26,11 @@ export function About() {
           >
             <p className="text-lg leading-relaxed text-foreground/90">
               I&apos;m <span className="text-gradient-sol font-semibold">0xAgia</span>,
-              a web3 builder with five years of hands-on experience across the
-              Solana ecosystem. My work sits at the intersection of{" "}
-              <span className="text-primary">community</span>,{" "}
-              <span className="text-accent">code</span>, and{" "}
+              a web3 builder with five years of hands-on experience across
+              <span className="text-foreground font-medium"> Solana, Ethereum, Base, and Sui</span>.
+              My work sits at the intersection of{" "}
+              <span className="text-foreground">community</span>,{" "}
+              <span className="text-foreground/80">code</span>, and{" "}
               <span className="text-foreground/70">onchain data</span>.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -37,25 +38,28 @@ export function About() {
               DeGods, Solabrador, NFT Cets, and NFT Rogues — keeping chats
               healthy, supporting members, and coordinating with product teams.
               Over time that grew into ambassador work, fullstack development,
-              onchain analytics with Dune, and most recently running validator
-              infrastructure for Succinct.
+              onchain analytics with Dune, validator infrastructure for Succinct,
+              and active DAO participation across three collectives.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              These days I&apos;m focused on three things:{" "}
+              These days I&apos;m focused on shipping{" "}
+              <span className="text-foreground font-medium">onchain apps on Base</span>,{" "}
               <span className="text-foreground font-medium">vibe coding</span>{" "}
               small web3 tools with AI-native workflows, building{" "}
               <span className="text-foreground font-medium">autonomous AI
-              agents</span> for community and data ops, and producing{" "}
-              <span className="text-foreground font-medium">onchain analysis</span>{" "}
-              that helps communities understand what&apos;s happening on Solana.
+              agents</span> for community and data ops,{" "}
+              <span className="text-foreground font-medium">airdrop hunting</span>{" "}
+              across SUI & ETH ecosystems, and contributing to{" "}
+              <span className="text-foreground font-medium">Ikuzo, Whaam & Stresscapitals DAOs</span>.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                "Solana-native",
+                "Multi-chain",
                 "Community-first",
                 "AI-augmented",
-                "Vibe-coded",
+                "Airdrop hunter",
+                "DAO contributor",
               ].map((tag) => (
                 <span
                   key={tag}

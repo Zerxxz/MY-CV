@@ -19,10 +19,10 @@ export function CurrentWork() {
         <SectionHeading
           eyebrow="Now"
           title="What I'm building right now"
-          description="The four things I'm actively working on this season — from validator infra to autonomous agents."
+          description="The five things I'm actively working on this season — from validator infra to building on Base."
         />
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
           {CURRENT_WORK.map((item, i) => (
             <motion.div
               key={item.title}
@@ -31,14 +31,14 @@ export function CurrentWork() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
               whileHover={{ y: -6 }}
-              className="group relative glass rounded-2xl p-6 overflow-hidden hover:border-primary/40 transition-colors"
+              className="group relative glass rounded-2xl p-6 overflow-hidden hover:border-foreground/40 transition-colors"
             >
-              <div className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-foreground/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-start justify-between">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-                  <item.icon className="h-6 w-6 text-primary" />
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/10 border border-foreground/20">
+                  <item.icon className="h-6 w-6 text-foreground" />
                 </div>
-                <span className="rounded-full bg-primary/10 border border-primary/30 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-primary">
+                <span className="rounded-full bg-foreground/10 border border-foreground/30 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-foreground">
                   {item.status}
                 </span>
               </div>
@@ -73,10 +73,10 @@ export function Tools() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
               whileHover={{ y: -4 }}
-              className="group glass rounded-2xl p-5 flex items-start gap-4 hover:border-primary/30 transition-colors"
+              className="group glass rounded-2xl p-5 flex items-start gap-4 hover:border-foreground/30 transition-colors"
             >
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 border border-border shrink-0 group-hover:bg-primary/10 group-hover:border-primary/30 transition-colors">
-                <tool.icon className="h-6 w-6 text-foreground group-hover:text-primary transition-colors" />
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/5 border border-border shrink-0 group-hover:bg-foreground/10 group-hover:border-foreground/30 transition-colors">
+                <tool.icon className="h-6 w-6 text-foreground/80 group-hover:text-foreground transition-colors" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">

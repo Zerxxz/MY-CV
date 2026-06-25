@@ -11,11 +11,15 @@ import {
   Globe,
   Send,
   Twitter,
+  Github,
   Newspaper,
   Rocket,
   Server,
   Boxes,
   Cpu,
+  Compass,
+  Layers,
+  Users,
 } from "lucide-react";
 
 export type Role = {
@@ -84,6 +88,12 @@ export const SKILLS: Skill[] = [
     description:
       "Dune queries, dashboards, wallet clustering, volume / holder analytics on Solana.",
     icon: Database,
+  },
+  {
+    title: "Airdrop Hunter",
+    description:
+      "Tracking testnets, farming retroactive drops, sybil-safe wallet management across SUI, SOL, BASE, and ETH ecosystems.",
+    icon: Compass,
   },
   {
     title: "Vibe Coding",
@@ -208,6 +218,12 @@ export const CURRENT_WORK: CurrentWork[] = [
     status: "Daily",
   },
   {
+    title: "Builder on Base",
+    description: "Shipping onchain apps on Base L2 — contracts, frontends, and integrations.",
+    icon: Boxes,
+    status: "Building",
+  },
+  {
     title: "Vibe Coding",
     description: "Shipping small web3 tools with AI-native workflows — prompt, spec, deploy.",
     icon: Rocket,
@@ -240,11 +256,89 @@ export const TOOLS: Tool[] = [
   { name: "Dune", description: "Onchain SQL dashboards & queries", icon: Database, category: "Data" },
 ];
 
+export type Chain = {
+  name: string;
+  ticker: string;
+  logoKey: "solana" | "ethereum" | "base" | "sui";
+  role: string;
+  description: string;
+};
+
+export const CHAINS: Chain[] = [
+  {
+    name: "Solana",
+    ticker: "SOL",
+    logoKey: "solana",
+    role: "Primary ecosystem",
+    description:
+      "Main arena for moderation, ambassador work, NFT communities, and onchain analytics. Where I spend most of my web3 time.",
+  },
+  {
+    name: "Ethereum",
+    ticker: "ETH",
+    logoKey: "ethereum",
+    role: "Foundational layer",
+    description:
+      "Background in ETH mainnet — airdrop hunting, DAO participation, and tracking L1 narrative & flows.",
+  },
+  {
+    name: "Base",
+    ticker: "BASE",
+    logoKey: "base",
+    role: "Active builder",
+    description:
+      "Currently shipping onchain apps on Base L2 — contracts, frontends, and integrations on Coinbase's chain.",
+  },
+  {
+    name: "Sui",
+    ticker: "SUI",
+    logoKey: "sui",
+    role: "Airdrop hunter",
+    description:
+      "Testnet farming and ecosystem tracking on Sui — watching DeFi, gaming, and infra launches for retroactive drops.",
+  },
+];
+
+export type Dao = {
+  name: string;
+  description: string;
+  role: string;
+  icon: LucideIcon;
+  accent: "primary" | "accent" | "muted" | "light";
+};
+
+export const DAOS: Dao[] = [
+  {
+    name: "Ikuzo DAO",
+    description:
+      "Indonesian-focused web3 collective — community building, education, and onboarding new builders into the Solana & broader web3 ecosystem.",
+    role: "Member & contributor",
+    icon: Users,
+    accent: "primary",
+  },
+  {
+    name: "Whaam DAO",
+    description:
+      "Creator-economy DAO supporting artists and builders across NFT and onchain art communities. Active in governance and curation.",
+    role: "Active member",
+    icon: Sparkles,
+    accent: "muted",
+  },
+  {
+    name: "Stresscapitals DAO",
+    description:
+      "DeFi-flavored DAO with a degenerate-but-disciplined approach to onchain capital. Tracking yields, governance proposals, and treasury moves.",
+    role: "Member",
+    icon: Layers,
+    accent: "light",
+  },
+];
+
 export const STATS = [
   { label: "Years in Web3", value: 5, suffix: "+", icon: Globe },
   { label: "Communities Moderated", value: 4, suffix: "", icon: ShieldCheck },
-  { label: "Chains Active", value: 2, suffix: "+", icon: Boxes },
-  { label: "Live Nodes", value: 1, suffix: "", icon: Server },
+  { label: "Chains Active", value: 4, suffix: "", icon: Boxes },
+  { label: "DAOs Member", value: 3, suffix: "", icon: Users },
 ];
 
 export const LANGUAGES = [
@@ -260,16 +354,18 @@ export type SocialLink = {
 };
 
 export const SOCIALS: SocialLink[] = [
-  { label: "X / Twitter", href: "https://x.com", icon: Twitter, handle: "@0xAgia" },
-  { label: "Discord", href: "https://discord.com", icon: MessageSquare, handle: "0xAgia" },
-  { label: "Telegram", href: "https://telegram.org", icon: Send, handle: "@0xAgia" },
+  { label: "X / Twitter", href: "https://x.com/0xBojeng", icon: Twitter, handle: "@0xBojeng" },
+  { label: "Telegram", href: "https://t.me/nugraha02", icon: Send, handle: "@nugraha02" },
+  { label: "GitHub", href: "https://github.com/Zerxxz", icon: Github, handle: "Zerxxz" },
 ];
 
 export const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#roles", label: "Roles" },
   { href: "#skills", label: "Skills" },
+  { href: "#chains", label: "Chains" },
   { href: "#experience", label: "Experience" },
+  { href: "#daos", label: "DAOs" },
   { href: "#now", label: "Now" },
   { href: "#tools", label: "Tools" },
   { href: "#contact", label: "Contact" },

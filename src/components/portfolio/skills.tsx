@@ -53,7 +53,7 @@ export function Roles() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
                 whileHover={{ y: -6 }}
-                className="group relative glass rounded-2xl p-6 overflow-hidden hover:border-primary/40 transition-colors"
+                className="group relative glass rounded-2xl p-6 overflow-hidden hover:border-foreground/40 transition-colors"
               >
                 {/* glow corner */}
                 <div
@@ -108,11 +108,11 @@ export function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-                className="glass rounded-2xl p-5 hover:border-primary/30 transition-colors"
+                className="glass rounded-2xl p-5 hover:border-foreground/30 transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 shrink-0">
-                    <skill.icon className="h-5 w-5 text-primary" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-foreground/10 border border-foreground/20 shrink-0">
+                    <skill.icon className="h-5 w-5 text-foreground" />
                   </div>
                   <div>
                     <h3 className="text-base font-semibold">{skill.title}</h3>
@@ -154,10 +154,10 @@ export function Skills() {
                 Languages
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-md bg-primary/10 border border-primary/20 px-2.5 py-1 text-xs font-medium text-primary">
+                <span className="rounded-md bg-foreground/10 border border-foreground/20 px-2.5 py-1 text-xs font-medium text-foreground">
                   Bahasa Indonesia · Native
                 </span>
-                <span className="rounded-md bg-accent/10 border border-accent/20 px-2.5 py-1 text-xs font-medium text-accent">
+                <span className="rounded-md bg-foreground/5 border border-foreground/20 px-2.5 py-1 text-xs font-medium text-foreground/70">
                   English · Medium
                 </span>
               </div>

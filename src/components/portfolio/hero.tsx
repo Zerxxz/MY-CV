@@ -62,8 +62,8 @@ export function Hero() {
             >
               <span className="text-foreground font-medium">5 years building in web3.</span>{" "}
               Moderator, ambassador, fullstack developer, and onchain data
-              analyst — currently growing on{" "}
-              <span className="text-primary font-semibold">Solana</span> while
+              analyst — active across{" "}
+              <span className="text-foreground font-semibold">Solana, Ethereum, Base & Sui</span> while
               shipping AI-native tooling.
             </motion.p>
 
@@ -79,12 +79,14 @@ export function Hero() {
                 "Ambassador",
                 "Fullstack Dev",
                 "Onchain Analyst",
+                "Airdrop Hunter",
+                "Builder on Base",
               ].map((role) => (
                 <span
                   key={role}
                   className="inline-flex items-center gap-1.5 rounded-lg glass px-3 py-1.5 text-sm font-medium"
                 >
-                  <Hexagon className="h-3 w-3 text-primary" />
+                  <Hexagon className="h-3 w-3 text-foreground/50" />
                   {role}
                 </span>
               ))}

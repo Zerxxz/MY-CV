@@ -53,3 +53,50 @@ Stage Summary:
 - PFP: user's 400x400 JPEG now displayed in the Hero as a circular framed avatar with rotating rings and orbiting role chips.
 - All section components (roles, skills, experience, current-work, tools) updated to use grayscale accent variants.
 - Verified runnable in browser — no runtime/hydration errors.
+
+---
+Task ID: portfolio-0xAgia-rev3
+Agent: Super Z (main)
+Task: Add real social links (X/Telegram/GitHub), add Airdrop Hunter skill, add Builder on Base, add 3 DAOs (Ikuzo, Whaam, Stresscapitals), and add 4 chains with official logos (SUI, SOLANA, BASE, ETHEREUM).
+
+Work Log:
+- Created src/components/portfolio/chain-logos.tsx with 4 brand SVG logo components: SolanaLogo (purple→green gradient bars), EthereumLogo (blue diamond), BaseLogo (blue circle with white inner shape), SuiLogo (blue water droplet). Exports ChainLogo wrapper that picks by key.
+- Updated src/components/portfolio/data.ts:
+  - Added lucide imports: Github, Compass, Layers, Users.
+  - SKILLS: added "Airdrop Hunter" (Compass icon) — now 5 skills total.
+  - CURRENT_WORK: added "Builder on Base" (Boxes icon, status: Building) — now 5 items.
+  - SOCIALS: replaced placeholders with real URLs — X: https://x.com/0xBojeng, Telegram: https://t.me/nugraha02, GitHub: https://github.com/Zerxxz. Removed Discord.
+  - Added CHAINS array: 4 entries (Solana, Ethereum, Base, Sui) with name/ticker/logoKey/role/description.
+  - Added DAOS array: 3 entries (Ikuzo DAO primary accent, Whaam DAO muted, Stresscapitals DAO light) with name/description/role/icon.
+  - Updated STATS: Chains Active 4 (was 2+), DAOs Member 3 (was Live Nodes 1).
+  - Updated NAV_LINKS: added Chains (between Skills & Experience) and DAOs (between Experience & Now).
+- Created src/components/portfolio/ecosystems.tsx exporting Chains() and Daos() sections.
+  - Chains section: 4-card grid (sm:2 / lg:4 cols), each card has brand-color logo badge in white container + ticker pill + role + description + bottom hover accent.
+  - Daos section: 3-card grid (sm:2 / lg:3 cols), each card has accent-mapped icon badge + DAO pill + role + description.
+- Updated src/app/page.tsx: imported Chains & Daos, inserted between Skills and Experience (Chains before Experience, Daos after).
+- Updated src/components/portfolio/hero.tsx:
+  - Hero subtitle: changed "growing on Solana" → "active across Solana, Ethereum, Base & Sui".
+  - Hero role chips: added "Airdrop Hunter" and "Builder on Base" (now 6 chips). Changed chip icon color from text-primary to text-foreground/50 for monochrome consistency.
+- Updated src/components/portfolio/about.tsx:
+  - Bio paragraphs rewritten to mention multi-chain (Solana/Ethereum/Base/Sui), validator work, DAO participation, Base building, airdrop hunting, and the 3 DAOs by name.
+  - Tags updated: removed "Solana-native" and "Vibe-coded", added "Multi-chain", "Airdrop hunter", "DAO contributor".
+- Updated src/components/portfolio/current-work.tsx:
+  - Grid changed from lg:grid-cols-4 to lg:grid-cols-5 to fit 5 items.
+  - Card badges: replaced primary-tinted bg/border/text with foreground-tinted for monochrome consistency.
+  - Tools section: hover bg/border/text changed from primary to foreground.
+- Updated src/components/portfolio/skills.tsx: replaced remaining primary-tinted borders/bgs with foreground-tinted; updated English language chip from accent to foreground/70.
+- Ran `bun run lint` — clean (0 errors, 0 warnings).
+- Verified with agent-browser at 1440x900 desktop + 390x844 mobile:
+  - Page loads 200, no console/runtime errors.
+  - All nav links render (now 9: About, Roles, Skills, Chains, Experience, DAOs, Now, Tools, Contact).
+  - Hero socials verified via get attr: X→https://x.com/0xBojeng, Telegram→https://t.me/nugraha02, GitHub→https://github.com/Zerxxz.
+  - All 4 chain SVG logos render with correct viewBoxes (Solana 397x311, Ethereum 256x417, Base 109x109, Sui 32x32).
+  - All section headings present: Airdrop Hunter skill, Builder on Base, 4 chain cards, 3 DAO cards.
+
+Stage Summary:
+- Multi-chain expansion: Solana, Ethereum, Base, Sui — each with official brand-color SVG logo in monochrome container.
+- 3 DAOs added: Ikuzo, Whaam, Stresscapitals — each with description, role, and accent-mapped styling.
+- Airdrop Hunter skill added; Builder on Base added to current work.
+- Real social links wired up (X / Telegram / GitHub).
+- All previous monochrome light theme + PFP changes preserved.
+- Verified runnable in browser — no runtime/hydration errors.
