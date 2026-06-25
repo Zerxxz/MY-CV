@@ -126,3 +126,29 @@ Stage Summary:
 - About bio updated to reflect creator/artist identity alongside existing roles.
 - All previous changes (monochrome light theme, PFP, multi-chain, DAOs, real socials) preserved.
 - Verified runnable in browser — no runtime/hydration errors.
+
+---
+Task ID: portfolio-0xAgia-rev5
+Agent: Super Z (main)
+Task: Add an aura animation effect around the PFP in the Hero section.
+
+Work Log:
+- Added 6-layer aura effect around the PFP in src/components/portfolio/hero.tsx HeroVisual component (all in monochrome grayscale to match the light theme):
+  1. Pulsing breathing glow: radial-gradient that scales 1 → 1.12 → 1 and pulses opacity 0.6 → 1 → 0.6 over 3.5s loop. Sits at inset-[14%], blurred.
+  2. Expanding sonar rings: 3 rings (delays 0, 1.2s, 2.4s) that expand from scale 1 → 1.6 and fade opacity 0.5 → 0 over 3.6s loops. Creates outward pulse waves.
+  3. Rotating conic-gradient aura ring: 8s rotation, masked to only show as a thin ring around the PFP (radial mask: transparent 58%, black 60%). Gives a "magical" rotating halo border.
+  4. Counter-rotating subtle aura ring: 12s reverse rotation, opacity 50%, masked at 60%/62% for a wider, softer halo layer.
+  5. Floating particle dots: 5 small dots (sizes 2-5px) orbiting the PFP at different radii (36-44%), durations (6.5-10s), and starting angles. Each pulses opacity 0.2 → 0.8 → 0.2 and scales 1 → 1.4 → 1.
+  6. Inner pulse highlight: a diagonal white-translucent gradient sweep that translates -100% → 100% across the PFP every 5s with 3s repeat delay. Creates a "shine" sweep over the avatar.
+- Added prefers-reduced-motion media query to globals.css that disables all animations/transitions for users who request reduced motion (accessibility compliance).
+- Ran `bun run lint` — clean (0 errors, 0 warnings).
+- Verified with agent-browser at 1440x900 desktop + 390x844 mobile:
+  - Page loads 200, no console/runtime errors.
+  - Confirmed via JS eval: 3 gradient elements (1 radial + 2 conic) present in Hero DOM, PFP image loaded.
+  - Screenshots captured successfully at both viewports.
+
+Stage Summary:
+- PFP now has a living aura: breathing glow, expanding sonar pulses, rotating conic halo rings, orbiting particles, and an inner shine sweep — all monochrome to preserve the light theme.
+- All animations respect prefers-reduced-motion for accessibility.
+- Previous changes (monochrome theme, PFP, multi-chain, DAOs, real socials, Drip.haus, Digital Art) preserved.
+- Verified runnable in browser — no runtime/hydration errors.

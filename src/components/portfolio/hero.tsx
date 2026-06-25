@@ -187,6 +187,125 @@ function HeroVisual() {
       {/* Soft shadow ring behind PFP */}
       <div className="absolute inset-[18%] rounded-full bg-foreground/10 blur-2xl" />
 
+      {/* ===== AURA EFFECTS ===== */}
+
+      {/* Pulsing breathing glow behind PFP */}
+      <motion.div
+        className="absolute inset-[14%] rounded-full blur-2xl pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, oklch(0 0 0 / 0.18) 0%, oklch(0 0 0 / 0.06) 50%, transparent 75%)",
+        }}
+        animate={{
+          scale: [1, 1.12, 1],
+          opacity: [0.6, 1, 0.6],
+        }}
+        transition={{
+          duration: 3.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Expanding sonar rings (pulse outward) */}
+      {[0, 1.2, 2.4].map((delay, i) => (
+        <motion.div
+          key={`sonar-${i}`}
+          className="absolute inset-[18%] rounded-full border border-foreground/30 pointer-events-none"
+          initial={{ scale: 1, opacity: 0.5 }}
+          animate={{
+            scale: [1, 1.6],
+            opacity: [0.5, 0],
+          }}
+          transition={{
+            duration: 3.6,
+            repeat: Infinity,
+            ease: "easeOut",
+            delay,
+          }}
+        />
+      ))}
+
+      {/* Rotating conic-gradient aura ring around PFP */}
+      <motion.div
+        className="absolute inset-[16%] rounded-full pointer-events-none"
+        style={{
+          background:
+            "conic-gradient(from 0deg, transparent 0deg, oklch(0 0 0 / 0.45) 60deg, transparent 120deg, oklch(0 0 0 / 0.25) 180deg, transparent 240deg, oklch(0 0 0 / 0.45) 300deg, transparent 360deg)",
+          mask: "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
+          WebkitMask:
+            "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
+
+      {/* Counter-rotating subtle aura ring */}
+      <motion.div
+        className="absolute inset-[15%] rounded-full pointer-events-none opacity-50"
+        style={{
+          background:
+            "conic-gradient(from 180deg, transparent 0deg, oklch(0 0 0 / 0.3) 90deg, transparent 180deg, oklch(0 0 0 / 0.2) 270deg, transparent 360deg)",
+          mask: "radial-gradient(circle, transparent 60%, black 62%, black 100%)",
+          WebkitMask:
+            "radial-gradient(circle, transparent 60%, black 62%, black 100%)",
+        }}
+        animate={{ rotate: -360 }}
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
+
+      {/* Floating particle dots orbiting the PFP */}
+      {[
+        { size: 4, radius: 42, duration: 7, delay: 0, angle: 30 },
+        { size: 3, radius: 38, duration: 9, delay: 1.5, angle: 110 },
+        { size: 5, radius: 44, duration: 8, delay: 3, angle: 200 },
+        { size: 3, radius: 40, duration: 10, delay: 0.8, angle: 290 },
+        { size: 2, radius: 36, duration: 6.5, delay: 2.2, angle: 75 },
+      ].map((p, i) => {
+        const rad = (p.angle * Math.PI) / 180
+        const x = Math.cos(rad) * p.radius
+        const y = Math.sin(rad) * p.radius
+        return (
+          <motion.div
+            key={`particle-${i}`}
+            className="absolute top-1/2 left-1/2 rounded-full bg-foreground/60 pointer-events-none"
+            style={{
+              width: p.size,
+              height: p.size,
+              transform: `translate(-50%, -50%) translate(${x}%, ${y}%)`,
+            }}
+            animate={{
+              rotate: 360,
+              opacity: [0.2, 0.8, 0.2],
+              scale: [1, 1.4, 1],
+            }}
+            transition={{
+              rotate: { duration: p.duration, repeat: Infinity, ease: "linear" },
+              opacity: {
+                duration: p.duration / 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: p.delay,
+              },
+              scale: {
+                duration: p.duration / 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: p.delay,
+              },
+            }}
+          />
+        )
+      })}
+
       {/* PFP image */}
       <div className="absolute inset-[18%] rounded-full overflow-hidden glass-strong p-1">
         <div className="relative h-full w-full rounded-full overflow-hidden bg-muted">
@@ -197,6 +316,22 @@ function HeroVisual() {
           />
           {/* subtle inner ring */}
           <div className="absolute inset-0 rounded-full ring-1 ring-foreground/10 pointer-events-none" />
+
+          {/* Inner pulse highlight that sweeps across PFP */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(115deg, transparent 30%, oklch(1 0 0 / 0.25) 50%, transparent 70%)",
+            }}
+            animate={{ x: ["-100%", "100%"] }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              repeatDelay: 3,
+            }}
+          />
         </div>
       </div>
 

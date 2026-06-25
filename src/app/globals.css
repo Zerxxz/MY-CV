@@ -191,3 +191,14 @@
 ::-webkit-scrollbar-thumb:hover {
   background: oklch(0.45 0 0);
 }
+
+/* Respect reduced-motion preference — pause aura animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
