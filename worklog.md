@@ -152,3 +152,24 @@ Stage Summary:
 - All animations respect prefers-reduced-motion for accessibility.
 - Previous changes (monochrome theme, PFP, multi-chain, DAOs, real socials, Drip.haus, Digital Art) preserved.
 - Verified runnable in browser — no runtime/hydration errors.
+
+---
+Task ID: portfolio-0xAgia-rev6
+Agent: Super Z (main)
+Task: Add Japanese (JLPT N4) as a third language to the portfolio.
+
+Work Log:
+- Updated LANGUAGES array in src/components/portfolio/data.ts: added third entry `{ name: "日本語 (Japanese)", level: "JLPT N4", percent: 35 }`. (35% chosen to reflect N4 = elementary/upper-beginner level on the bar, below English Medium 65%.)
+- Updated language chips in src/components/portfolio/skills.tsx Dev stack card: added a third chip "日本語 · JLPT N4" matching the existing English chip styling (bg-foreground/5, border-foreground/20, text-foreground/70).
+- The Footer's "LANGUAGES I SPEAK" section auto-renders from the LANGUAGES array, so the new Japanese entry (with its 35% progress bar) appears there automatically without code changes.
+- Ran `bun run lint` — clean (0 errors, 0 warnings).
+- Verified with agent-browser at 1440x900:
+  - Page loads 200, no console/runtime errors.
+  - Confirmed via snapshot: "日本語 · JLPT N4" chip renders in Skills dev stack card.
+  - Confirmed via snapshot: Footer "LANGUAGES I SPEAK" section now shows 3 entries — Bahasa Indonesia (Native), English (Medium), 日本語 (Japanese) (JLPT N4) — each with its own progress bar.
+
+Stage Summary:
+- Languages count: 2 → 3 (added Japanese JLPT N4 at 35% bar fill).
+- Japanese entry renders with native 日本語 characters + romaji label + JLPT N4 level badge.
+- Appears in both the Skills card language chips and the Footer languages section (with animated progress bar).
+- All previous changes preserved. Verified runnable in browser — no runtime/hydration errors.

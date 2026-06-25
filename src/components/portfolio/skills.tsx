@@ -160,6 +160,9 @@ export function Skills() {
                 <span className="rounded-md bg-foreground/5 border border-foreground/20 px-2.5 py-1 text-xs font-medium text-foreground/70">
                   English · Medium
                 </span>
+                <span className="rounded-md bg-foreground/5 border border-foreground/20 px-2.5 py-1 text-xs font-medium text-foreground/70">
+                  日本語 · JLPT N4
+                </span>
               </div>
             </div>
           </motion.div>

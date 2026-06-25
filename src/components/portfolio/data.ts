@@ -364,6 +364,7 @@ export const STATS = [
 export const LANGUAGES = [
   { name: "Bahasa Indonesia", level: "Native", percent: 100 },
   { name: "English", level: "Medium", percent: 65 },
+  { name: "日本語 (Japanese)", level: "JLPT N4", percent: 35 },
 ];
 
 export type SocialLink = {
