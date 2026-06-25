@@ -7,27 +7,27 @@ import { cn } from "@/lib/utils"
 
 const accentMap = {
   primary: {
-    text: "text-primary",
-    bg: "bg-primary/10",
-    border: "border-primary/30",
+    text: "text-foreground",
+    bg: "bg-foreground/10",
+    border: "border-foreground/30",
     glow: "glow-primary",
   },
   accent: {
-    text: "text-accent",
-    bg: "bg-accent/10",
-    border: "border-accent/30",
-    glow: "glow-accent",
-  },
-  cyan: {
-    text: "text-cyan-400",
-    bg: "bg-cyan-400/10",
-    border: "border-cyan-400/30",
+    text: "text-foreground/80",
+    bg: "bg-foreground/5",
+    border: "border-foreground/20",
     glow: "",
   },
-  amber: {
-    text: "text-amber-400",
-    bg: "bg-amber-400/10",
-    border: "border-amber-400/30",
+  muted: {
+    text: "text-muted-foreground",
+    bg: "bg-muted",
+    border: "border-border",
+    glow: "",
+  },
+  light: {
+    text: "text-foreground/60",
+    bg: "bg-muted/60",
+    border: "border-border/60",
     glow: "",
   },
 } as const

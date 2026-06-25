@@ -30,7 +30,7 @@ export function About() {
               Solana ecosystem. My work sits at the intersection of{" "}
               <span className="text-primary">community</span>,{" "}
               <span className="text-accent">code</span>, and{" "}
-              <span className="text-cyan-400">onchain data</span>.
+              <span className="text-foreground/70">onchain data</span>.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               I started as a community moderator for early Solana NFT projects —

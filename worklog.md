@@ -29,3 +29,27 @@ Stage Summary:
 - All 5 experiences, 4 roles, 4 skill clusters, 5 dev skills, 9 tools, 2 languages, and 3 socials are populated from the user's data.
 - Verified runnable in browser — no runtime or hydration errors.
 - Files: src/app/{page,layout,globals.css}.tsx, src/components/portfolio/*.tsx (10 files).
+
+---
+Task ID: portfolio-0xAgia-rev2
+Agent: Super Z (main)
+Task: Switch the portfolio theme to monochrome light and add the user-provided PFP image to the Hero section.
+
+Work Log:
+- Copied /home/z/my-project/upload/20260626_032717.jpg (400x400 JPEG) to /home/z/my-project/public/pfp.jpg.
+- Rewrote src/app/globals.css with a strict monochrome light palette: background near-white oklch(0.985 0 0), foreground near-black oklch(0.15 0 0), primary near-black, accent mid-charcoal, all derived from pure grayscale (no hue channel). Updated .glass / .glass-strong / .grid-bg / .glow-primary / .text-gradient-sol / .bg-gradient-sol utilities to use grayscale values and white translucency. Forced .dark variant to match the light values so next-themes never breaks colors.
+- Updated src/app/layout.tsx: removed `className="dark"` from <html> so the page renders in light mode.
+- Updated src/components/portfolio/data.ts: changed Role/ExperienceItem accent type union from `"primary"|"accent"|"cyan"|"amber"` to `"primary"|"accent"|"muted"|"light"`, remapped all role + experience entries to the new union, and replaced the dev-skill colors (previously green/blue/red/cyan/purple) with a grayscale ramp from oklch(0.15 0 0) to oklch(0.55 0 0).
+- Updated src/components/portfolio/skills.tsx: rewrote the accentMap to grayscale (foreground/10, foreground/5, muted, muted/60).
+- Updated src/components/portfolio/experience.tsx: rewrote accentMap and dotColor maps to grayscale.
+- Updated src/components/portfolio/current-work.tsx: rewrote categoryColors map to grayscale.
+- Updated src/components/portfolio/about.tsx: changed `text-cyan-400` to `text-foreground/70`.
+- Replaced HeroVisual in hero.tsx: removed the old "0xA" center disc, added the user's PFP image at /pfp.jpg inside a circular glass-strong frame with concentric rotating rings and orbiting MOD/DEV/AI/DATA chips (now all monochrome). Changed floating orbs from `bg-primary/20` and `bg-accent/25` to `bg-foreground/10`. Softened orbit ring opacity.
+- Ran `bun run lint` — clean (0 errors, 0 warnings after removing an unused eslint-disable comment).
+- Verified with agent-browser at 1440x900 desktop and 390x844 mobile: page returns 200, no console errors, no runtime errors, all 15+ section headings still render, PFP image loads correctly (400x400, complete=true). Smooth-scroll and mobile menu still functional.
+
+Stage Summary:
+- Theme: switched from dark Solana-inspired purple/green to a clean monochrome light editorial palette.
+- PFP: user's 400x400 JPEG now displayed in the Hero as a circular framed avatar with rotating rings and orbiting role chips.
+- All section components (roles, skills, experience, current-work, tools) updated to use grayscale accent variants.
+- Verified runnable in browser — no runtime/hydration errors.

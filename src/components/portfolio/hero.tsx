@@ -15,12 +15,12 @@ export function Hero() {
 
       {/* Floating orbs */}
       <motion.div
-        className="absolute top-1/4 -left-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl pointer-events-none"
+        className="absolute top-1/4 -left-20 h-72 w-72 rounded-full bg-foreground/10 blur-3xl pointer-events-none"
         animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-1/4 -right-20 h-80 w-80 rounded-full bg-accent/25 blur-3xl pointer-events-none"
+        className="absolute bottom-1/4 -right-20 h-80 w-80 rounded-full bg-foreground/10 blur-3xl pointer-events-none"
         animate={{ y: [0, 40, 0], x: [0, -30, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -164,43 +164,48 @@ export function Hero() {
 
 function HeroVisual() {
   return (
-    <div className="relative aspect-square w-full">
-      {/* Rotating ring */}
+    <div className="relative aspect-square w-full max-w-md mx-auto">
+      {/* Rotating concentric rings */}
       <motion.div
-        className="absolute inset-0 rounded-full border border-primary/20"
+        className="absolute inset-0 rounded-full border border-foreground/15"
         animate={{ rotate: 360 }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
-        className="absolute inset-6 rounded-full border border-accent/20"
+        className="absolute inset-6 rounded-full border border-foreground/10"
         animate={{ rotate: -360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
-        className="absolute inset-12 rounded-full border border-primary/10"
+        className="absolute inset-12 rounded-full border border-foreground/5"
         animate={{ rotate: 360 }}
         transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
       />
 
-      {/* Center disc */}
-      <div className="absolute inset-1/4 rounded-full glass-strong flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-accent/30" />
-        <div className="relative text-center">
-          <div className="text-5xl font-mono font-bold text-gradient-sol">0xA</div>
-          <div className="mt-1 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            web3 builder
-          </div>
+      {/* Soft shadow ring behind PFP */}
+      <div className="absolute inset-[18%] rounded-full bg-foreground/10 blur-2xl" />
+
+      {/* PFP image */}
+      <div className="absolute inset-[18%] rounded-full overflow-hidden glass-strong p-1">
+        <div className="relative h-full w-full rounded-full overflow-hidden bg-muted">
+          <img
+            src="/pfp.jpg"
+            alt="0xAgia profile picture"
+            className="h-full w-full object-cover"
+          />
+          {/* subtle inner ring */}
+          <div className="absolute inset-0 rounded-full ring-1 ring-foreground/10 pointer-events-none" />
         </div>
       </div>
 
       {/* Orbiting chips */}
       {[
-        { label: "MOD", angle: 0, color: "text-primary" },
-        { label: "DEV", angle: 90, color: "text-accent" },
-        { label: "AI", angle: 180, color: "text-cyan-400" },
-        { label: "DATA", angle: 270, color: "text-amber-400" },
+        { label: "MOD", angle: 0, color: "text-foreground" },
+        { label: "DEV", angle: 90, color: "text-foreground/80" },
+        { label: "AI", angle: 180, color: "text-muted-foreground" },
+        { label: "DATA", angle: 270, color: "text-foreground/60" },
       ].map((chip, i) => {
-        const radius = 48
+        const radius = 50
         const rad = (chip.angle * Math.PI) / 180
         const x = Math.cos(rad) * radius
         const y = Math.sin(rad) * radius

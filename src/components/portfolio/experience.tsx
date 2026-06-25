@@ -6,17 +6,17 @@ import { SectionHeading } from "./section-heading"
 import { cn } from "@/lib/utils"
 
 const accentMap = {
-  primary: "text-primary border-primary/40 bg-primary/10",
-  accent: "text-accent border-accent/40 bg-accent/10",
-  cyan: "text-cyan-400 border-cyan-400/40 bg-cyan-400/10",
-  amber: "text-amber-400 border-amber-400/40 bg-amber-400/10",
+  primary: "text-foreground border-foreground/40 bg-foreground/10",
+  accent: "text-foreground/80 border-foreground/20 bg-foreground/5",
+  muted: "text-muted-foreground border-border bg-muted",
+  light: "text-foreground/60 border-border/60 bg-muted/60",
 } as const
 
 const dotColor = {
-  primary: "bg-primary",
-  accent: "bg-accent",
-  cyan: "bg-cyan-400",
-  amber: "bg-amber-400",
+  primary: "bg-foreground",
+  accent: "bg-foreground/70",
+  muted: "bg-muted-foreground",
+  light: "bg-foreground/50",
 } as const
 
 export function Experience() {

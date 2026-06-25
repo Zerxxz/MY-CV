@@ -6,10 +6,10 @@ import { SectionHeading } from "./section-heading"
 import { cn } from "@/lib/utils"
 
 const categoryColors: Record<string, string> = {
-  Social: "text-primary border-primary/30 bg-primary/10",
-  Dev: "text-accent border-accent/30 bg-accent/10",
-  Data: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10",
-  Design: "text-amber-400 border-amber-400/30 bg-amber-400/10",
+  Social: "text-foreground border-foreground/30 bg-foreground/10",
+  Dev: "text-foreground/80 border-foreground/20 bg-foreground/5",
+  Data: "text-muted-foreground border-border bg-muted",
+  Design: "text-foreground/60 border-border/60 bg-muted/60",
 }
 
 export function CurrentWork() {

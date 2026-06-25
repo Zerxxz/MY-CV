@@ -24,7 +24,7 @@ export type Role = {
   tagline: string;
   description: string;
   icon: LucideIcon;
-  accent: "primary" | "accent" | "cyan" | "amber";
+  accent: "primary" | "accent" | "muted" | "light";
 };
 
 export const ROLES: Role[] = [
@@ -44,7 +44,7 @@ export const ROLES: Role[] = [
     description:
       "Representing projects across ecosystems, hosting AMAs, onboarding new members, and amplifying launches. Connecting devs with holders through authentic content.",
     icon: Sparkles,
-    accent: "accent",
+    accent: "muted",
   },
   {
     id: "fullstack",
@@ -53,7 +53,7 @@ export const ROLES: Role[] = [
     description:
       "Building web apps and onchain tooling. Vibe coding with AI-native workflows — shipping fast on Next.js, Vercel, and Solana-compatible chains.",
     icon: Code2,
-    accent: "cyan",
+    accent: "light",
   },
   {
     id: "analyst",
@@ -62,7 +62,7 @@ export const ROLES: Role[] = [
     description:
       "Querying and visualizing Solana onchain data with Dune and custom pipelines. Tracking whale flows, mints, volume, and ecosystem health to inform community and product decisions.",
     icon: LineChart,
-    accent: "amber",
+    accent: "accent",
   },
 ];
 
@@ -102,11 +102,11 @@ export const SKILLS: Skill[] = [
 export type DevSkill = { name: string; level: number; color: string };
 
 export const DEV_SKILLS: DevSkill[] = [
-  { name: "JavaScript", level: 90, color: "oklch(0.72 0.22 160)" },
-  { name: "TypeScript", level: 85, color: "oklch(0.6 0.18 250)" },
-  { name: "HTML", level: 95, color: "oklch(0.65 0.25 25)" },
-  { name: "CSS", level: 88, color: "oklch(0.7 0.2 200)" },
-  { name: "Move", level: 70, color: "oklch(0.55 0.28 305)" },
+  { name: "JavaScript", level: 90, color: "oklch(0.15 0 0)" },
+  { name: "TypeScript", level: 85, color: "oklch(0.25 0 0)" },
+  { name: "HTML", level: 95, color: "oklch(0.35 0 0)" },
+  { name: "CSS", level: 88, color: "oklch(0.45 0 0)" },
+  { name: "Move", level: 70, color: "oklch(0.55 0 0)" },
 ];
 
 export type ExperienceItem = {
@@ -116,7 +116,7 @@ export type ExperienceItem = {
   chain: string;
   type: "Moderator" | "Ambassador" | "Validator";
   points: string[];
-  accent: "primary" | "accent" | "cyan" | "amber";
+  accent: "primary" | "accent" | "muted" | "light";
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -131,7 +131,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Actively engaged with holders, onboarded new community members, and amplified project narrative across X and Discord.",
       "Bridged the team with international audiences, supporting brand awareness and organic growth.",
     ],
-    accent: "accent",
+    accent: "muted",
   },
   {
     year: "2022",
@@ -157,7 +157,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Maintained consistent, thoughtful participation across daily community conversations.",
       "Helped enforce community guidelines while keeping engagement high and friendly.",
     ],
-    accent: "cyan",
+    accent: "light",
   },
   {
     year: "2024",
@@ -170,7 +170,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Engaged with members through chat discussions, fostering a positive and supportive community environment.",
       "Maintained consistent, thoughtful participation across daily community conversations.",
     ],
-    accent: "amber",
+    accent: "accent",
   },
   {
     year: "2025",
@@ -183,7 +183,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Monitoring uptime, reward distribution, and protocol upgrades.",
       "Contributing to decentralization of zero-knowledge proof infrastructure.",
     ],
-    accent: "accent",
+    accent: "muted",
   },
 ];
 
